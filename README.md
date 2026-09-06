@@ -24,7 +24,9 @@ clients live under the multiplexer, not the terminal process.
 omarchy plugin add https://github.com/nova-centauri/omarchy-remote-terminal-indicator.git --enable
 ```
 
-The shell picks it up without a restart. To force a rescan:
+That official command clones this repository, validates the manifest, and
+enables the plugin. There is no extra installer, setup script, or package
+to add. The shell picks it up without a restart. To force a rescan:
 
 ```sh
 omarchy-shell shell rescanPlugins
@@ -48,7 +50,9 @@ omarchy-shell io.github.nova-centauri.remote-terminal-indicator refresh
 
 ## Configure
 
-Optional keys on the `plugins[]` entry in `~/.config/omarchy/shell.json`:
+Optional keys on the `plugins[]` entry in `~/.config/omarchy/shell.json`.
+The plugin only **reads** this entry; it never writes `shell.json` or
+Hyprland config:
 
 ```json
 {
@@ -67,8 +71,30 @@ that process ends or the plugin is removed.
 omarchy plugin remove io.github.nova-centauri.remote-terminal-indicator
 ```
 
-Open SSH windows drop back to their captured border via a detached
-`systemd-run` restore so unload does not cancel the cleanup.
+Removal uses the official Omarchy plugin command. Open SSH windows drop
+back to the border properties captured on that window before paint. The
+restore is started with a detached user-session `systemd-run --user
+--no-block` helper so unload does not cancel `hyprctl eval`. No Hyprland
+or Omarchy config file is edited. A small cache file may remain under
+`~/.cache/omarchy-remote-terminal-indicator/`; it is not user
+configuration.
+
+## Dependencies
+
+Everything below already ships with Omarchy. No extra packages, pip
+modules, installers, or remote builds.
+
+| Tool | Why |
+| --- | --- |
+| OpenSSH client (`ssh`) | Identity comes from a local `ssh` process in the terminal's tree |
+| Hyprland (`hyprctl`) | Lists clients, captures window border props, paints and restores |
+| Python 3 | `ssh-identities.py` walks `/proc` (stdlib only) |
+| systemd user session | `systemd-run --user --no-block` owns restore after unload |
+
+No sudo or pkexec is required. The plugin does not overwrite user
+configuration without explicit consent: it never writes `~/.config/hypr/`
+or `~/.config/omarchy/shell.json`. It only sets live per-window Hyprland
+properties after capturing the previous values, then restores them.
 
 ## License
 
