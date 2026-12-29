@@ -16,7 +16,7 @@ function eq(actual, expected, label) {
 }
 
 eq(ctx.isTerminal({ lastIpcObject: { class: "foot", tags: ["terminal*"] } }), true, "foot terminal")
-eq(ctx.isTerminal({ "class": "com.mitchellh.ghostty", tags: ["terminal*"], title: "root@wg-hub: ~" }), true, "hyprctl ghostty client")
+eq(ctx.isTerminal({ "class": "com.mitchellh.ghostty", tags: ["terminal*"], title: "root@prod-db: ~" }), true, "hyprctl ghostty client")
 eq(ctx.isTerminal({ lastIpcObject: { class: "firefox" } }), false, "firefox")
 eq(ctx.colorFromIdentity("10.0.0.12").active.startsWith("rgb("), true, "active color")
 eq(ctx.normalizeAddress("564d479934b0"), "0x564d479934b0", "address prefix")
