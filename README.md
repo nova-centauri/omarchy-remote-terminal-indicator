@@ -1,6 +1,6 @@
 # Remote Terminal Indicator
 
-![Ghostty SSHed to wg-hub with a host-colored magenta border](screenshot.png)
+![Ghostty SSHed to a remote host with a host-colored magenta border](screenshot.png)
 
 Colors the Hyprland border of an Omarchy terminal while a **local OpenSSH
 client** is running in that window's process tree. The color is hashed from
